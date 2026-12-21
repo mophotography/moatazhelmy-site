@@ -2398,3 +2398,11 @@ body.granita-sur-mer-gallery .client-main .g > .ph img{
     width:100%;
   }
 }
+
+/* NAVIGATION GROUPING — intentional breathing space before About */
+@media (min-width:901px){
+  .links a[href="about.html"]{margin-left:64px}
+}
+@media (max-width:700px){
+  .mobile-menu-panel a[href="about.html"]{margin-top:24px}
+}
