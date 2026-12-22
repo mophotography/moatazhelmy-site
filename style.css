@@ -2408,18 +2408,21 @@ body.granita-sur-mer-gallery .client-main .g > .ph img{
 }
 
 
-/* MOBILE FOOTER — stack links cleanly without affecting desktop */
+/* MOBILE FOOTER — explicit rows for copyright, socials and privacy controls */
 @media (max-width:700px){
   body.inner footer{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    justify-content:flex-start;
-    gap:14px;
+    display:grid;
+    grid-template-columns:max-content max-content;
+    justify-content:start;
+    align-items:center;
+    column-gap:20px;
+    row-gap:14px;
+    width:100%;
     padding:42px 18px 34px;
     box-sizing:border-box;
   }
   body.inner footer .footer-copyright{
+    grid-column:1 / -1;
     display:block;
     width:100%;
     margin:0;
@@ -2427,8 +2430,9 @@ body.granita-sur-mer-gallery .client-main .g > .ph img{
     line-height:1.4;
   }
   body.inner footer .footer-socials{
+    grid-column:1 / -1;
     display:flex;
-    flex:0 1 auto;
+    flex:initial;
     flex-wrap:wrap;
     align-items:center;
     justify-content:flex-start;
@@ -2442,6 +2446,7 @@ body.granita-sur-mer-gallery .client-main .g > .ph img{
     width:auto;
     height:auto;
     min-height:28px;
+    margin:0;
     padding:3px 0;
     border:0;
     border-radius:0;
@@ -2451,12 +2456,14 @@ body.granita-sur-mer-gallery .client-main .g > .ph img{
   }
   body.inner footer .privacy-policy-trigger,
   body.inner footer .privacy-choices-trigger{
-    display:inline-block;
-    flex:0 0 auto;
+    display:block;
+    width:max-content;
+    max-width:100%;
     margin:0;
     padding:3px 0;
     font-size:12px;
     line-height:1.4;
     white-space:nowrap;
+    justify-self:start;
   }
 }
