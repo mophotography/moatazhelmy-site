@@ -11,79 +11,70 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261222-courses-folder-level">
+<link rel="stylesheet" href="style.css?v=20261222-courses-left-navigation">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
-.courses-browser{max-width:1080px;margin:0 auto}
-.courses-back{display:inline-block;margin:2px 0 24px;color:var(--mut);font-size:13px;text-decoration:none}
-.courses-back:hover{color:var(--fg)}
-.courses-kicker{margin:0 0 10px;color:var(--mut);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.courses-browser h1{margin:0}
-.courses-folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:960px;margin:34px 0 0}
-.courses-folder-card{min-height:220px;padding:25px;border:1px solid var(--line);background:#111;color:var(--fg);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s,background .2s}
-.courses-folder-card:hover{border-color:#55514b;background:#141414}
-.courses-folder-card img{display:block;width:100%;height:150px;object-fit:cover;margin:0 0 18px}
-.courses-folder-index{color:var(--mut);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.courses-folder-title{font:48px/.95 "Bebas Neue",Impact,sans-serif;text-transform:uppercase;margin-top:18px}
-.courses-folder-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:16px;margin-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
-.courses-folder-open{color:var(--fg);white-space:nowrap}
-.course-empty{margin-top:22px;color:var(--mut);font-size:15px;line-height:1.65}
-.course-project-card{display:block;max-width:460px;margin-top:30px;color:var(--fg);text-decoration:none}
-.course-project-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.course-project-card-title{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
-.course-project-card-title span:last-child{color:var(--mut);font-size:13px;white-space:nowrap}
-.course-project-card:hover .course-project-card-title{border-color:#777}
-.course-project-subtitle{margin:10px 0 24px;font:24px/1.1 "Bebas Neue",Impact,sans-serif;text-transform:uppercase}
-.course-gallery-masonry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin:0}
-.course-gallery-column{display:flex;flex-direction:column;gap:12px;min-width:0}
-.course-gallery-masonry .ph{display:block;width:100%;margin:0;padding:0;border:0;background:none;cursor:zoom-in}
-.course-gallery-masonry .ph img{display:block;width:100%;height:auto}
-@media(max-width:900px){.course-gallery-masonry{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){
- .courses-folder-grid{grid-template-columns:1fr;margin-top:26px}
- .courses-folder-card{min-height:180px;padding:21px}
- .courses-folder-title{font-size:43px}
- .course-gallery-masonry{grid-template-columns:1fr}
- .course-project-card{max-width:100%}
+.course-client-shell .course-folder-list{margin-bottom:30px}
+.course-client-shell .course-subnav-title{margin-top:24px}
+.course-client-shell .course-project-list a{font-size:14px}
+.course-client-shell .client-main .course-gallery-masonry{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:12px!important;align-items:start!important;margin:0!important;
 }
+.course-client-shell .course-gallery-masonry>.course-gallery-column{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0}
+.course-client-shell .course-gallery-masonry .ph{display:block;width:100%;min-width:0;margin:0;padding:0;border:0;background:none;cursor:zoom-in}
+.course-client-shell .course-gallery-masonry .ph img{display:block;width:100%;height:auto}
+.course-folder-empty{max-width:620px;margin-top:22px;color:var(--mut);font-size:16px;line-height:1.65}
+.course-project-prompt{max-width:620px;margin-top:22px;color:var(--mut);font-size:15px;line-height:1.65}
+@media(max-width:900px){.course-client-shell .client-main .course-gallery-masonry{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){.course-client-shell .client-main .course-gallery-masonry{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body class="inner">
 <nav>
-  <a class="nm" href="/">Moataz Helmy</a>
-  <div class="links"><a href="commercial.html">Commercial</a><a href="food.html">Food</a><a href="art.html">Art</a><a href="people.html">People</a><a href="street-stories.html">Street Stories</a><a href="courses.html" aria-current="page">Courses &amp; Workshops</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
-  <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span></button>
-  <div class="mobile-menu-backdrop" data-menu-close></div>
-  <div class="mobile-menu-panel" id="mobileMenu" aria-hidden="true"><a href="commercial.html">Commercial</a><a href="food.html">Food</a><a href="art.html">Art</a><a href="people.html">People</a><a href="street-stories.html">Street Stories</a><a href="courses.html" aria-current="page">Courses &amp; Workshops</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+ <a class="nm" href="/">Moataz Helmy</a>
+ <div class="links"><a href="commercial.html">Commercial</a><a href="food.html">Food</a><a href="art.html">Art</a><a href="people.html">People</a><a href="street-stories.html">Street Stories</a><a href="courses.html" aria-current="page">Courses &amp; Workshops</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+ <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span></button>
+ <div class="mobile-menu-backdrop" data-menu-close></div>
+ <div class="mobile-menu-panel" id="mobileMenu" aria-hidden="true"><a href="commercial.html">Commercial</a><a href="food.html">Food</a><a href="art.html">Art</a><a href="people.html">People</a><a href="street-stories.html">Street Stories</a><a href="courses.html" aria-current="page">Courses &amp; Workshops</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
 </nav>
 <main class="wrap">
- <div class="courses-browser">
-  <a class="courses-back" id="coursesBack" href="courses.html" hidden>← Courses &amp; Workshops</a>
-  <div class="courses-kicker" id="coursesKicker">COURSES</div>
-  <section id="courseFolderView">
-   <h1>Courses</h1>
-   <p class="section-intro">Browse photography course projects.</p>
-   <a class="course-project-card" href="courses-client.html?folder=courses&amp;project=l-academie-francaise">
-    <img src="images/courses-workshops/courses/l-academie-francaise/DSC_7332_cover_1200.jpg" alt="L’Académie Française — photography discovery activity" loading="lazy" decoding="async">
-    <span class="course-project-card-title"><span>L’Académie Française</span><span>Open folder →</span></span>
-   </a>
-  </section>
-  <section id="workshopFolderView" hidden>
-   <h1>Workshops</h1>
-   <p class="course-empty">Workshop projects will appear here.</p>
-  </section>
-  <section id="courseProjectView" hidden>
-   <h1>L’Académie Française</h1>
-   <div class="course-project-subtitle">Photography Discovery Activity · Ages 3–6</div>
-   <div class="course-gallery-masonry" id="courseGallery">
-    <button class="ph" type="button" aria-label="Open photograph: A photography discovery activity at L’Académie Française"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7332.jpg" alt="A photography discovery activity at L’Académie Française" loading="eager" decoding="async"></button>
-    <button class="ph" type="button" aria-label="Open photograph: A wide view of the photography activity"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7125.jpg" alt="A wide view of the photography activity" loading="eager" decoding="async"></button>
-    <button class="ph" type="button" aria-label="Open photograph: A guided camera demonstration"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7129.jpg" alt="A guided camera demonstration" loading="eager" decoding="async"></button>
-    <button class="ph" type="button" aria-label="Open photograph: A child exploring the camera"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_4102.jpg" alt="A child exploring the camera" loading="eager" decoding="async"></button>
-    <button class="ph" type="button" aria-label="Open photograph: A close-up moment of camera guidance"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7131.jpg" alt="A close-up moment of camera guidance" loading="eager" decoding="async"></button>
-    <button class="ph" type="button" aria-label="Open photograph: Children practising photography together"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_4127.jpg" alt="Children practising photography together" loading="eager" decoding="async"></button>
-    <button class="ph" type="button" aria-label="Open photograph: A child photographing another participant"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_4085.jpg" alt="A child photographing another participant" loading="eager" decoding="async"></button>
-    <button class="ph" type="button" aria-label="Open photograph: The children taking part in the group activity"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7334.jpg" alt="The children taking part in the group activity" loading="eager" decoding="async"></button>
+ <div class="client-shell course-client-shell">
+  <aside class="client-side">
+   <a class="back" id="coursesBack" href="courses.html">← Courses &amp; Workshops</a>
+   <div class="client-side-title">Folders</div>
+   <div class="client-list course-folder-list">
+    <a href="courses-client.html?folder=courses" data-folder-link="courses">Courses</a>
+    <a href="courses-client.html?folder=workshops" data-folder-link="workshops">Workshops</a>
+   </div>
+   <div class="client-side-title course-subnav-title" id="courseProjectListTitle">Projects</div>
+   <div class="client-list course-project-list" id="courseProjectList">
+    <a href="courses-client.html?folder=courses&amp;project=l-academie-francaise" data-project-link="l-academie-francaise">L’Académie Française</a>
+   </div>
+  </aside>
+  <section class="client-main">
+   <div class="client-kicker" id="courseKicker">COURSES</div>
+   <div id="courseFolderView">
+    <h1>Courses</h1>
+    <p class="course-project-prompt">Select a project from the navigation panel to view its photographs.</p>
+   </div>
+   <div id="workshopFolderView" hidden>
+    <h1>Workshops</h1>
+    <p class="course-folder-empty">Workshop projects will appear here.</p>
+   </div>
+   <div id="courseProjectView" hidden>
+    <h1>L’Académie Française</h1>
+    <div class="client-project-title">Photography Discovery Activity · Ages 3–6</div>
+    <div class="course-gallery-masonry" id="courseGallery">
+     <button class="ph" type="button" aria-label="Open photograph: A photography discovery activity at L’Académie Française"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7332.jpg" alt="A photography discovery activity at L’Académie Française" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open photograph: A wide view of the photography activity"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7125.jpg" alt="A wide view of the photography activity" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open photograph: A guided camera demonstration"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7129.jpg" alt="A guided camera demonstration" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open photograph: A child exploring the camera"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_4102.jpg" alt="A child exploring the camera" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open photograph: A close-up moment of camera guidance"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7131.jpg" alt="A close-up moment of camera guidance" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open photograph: Children practising photography together"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_4127.jpg" alt="Children practising photography together" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open photograph: A child photographing another participant"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_4085.jpg" alt="A child photographing another participant" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open photograph: The children taking part in the group activity"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7334.jpg" alt="The children taking part in the group activity" loading="eager" decoding="async"></button>
+    </div>
    </div>
   </section>
  </div>
@@ -102,11 +93,13 @@
  function openMenu(){toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close navigation menu');panel.classList.add('is-open');backdrop.classList.add('is-open');panel.setAttribute('aria-hidden','false');document.body.classList.add('mobile-menu-open')}
  toggle.addEventListener('click',()=>toggle.getAttribute('aria-expanded')==='true'?closeMenu():openMenu());backdrop.addEventListener('click',closeMenu);panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
  const params=new URLSearchParams(location.search),folder=params.get('folder')==='workshops'?'workshops':'courses',project=params.get('project');
- const folderView=document.getElementById('courseFolderView'),workshopView=document.getElementById('workshopFolderView'),projectView=document.getElementById('courseProjectView'),back=document.getElementById('coursesBack'),kicker=document.getElementById('coursesKicker');
- if(project==='l-academie-francaise'&&folder==='courses'){
-  folderView.hidden=true;projectView.hidden=false;back.hidden=false;back.href='courses-client.html?folder=courses';kicker.textContent='COURSES';document.title='L’Académie Française | Courses | Moataz Helmy Photography';
- }else if(folder==='workshops'){
-  folderView.hidden=true;workshopView.hidden=false;back.hidden=false;back.href='courses.html';kicker.textContent='WORKSHOPS';document.title='Workshops | Moataz Helmy Photography';
+ const folderView=document.getElementById('courseFolderView'),workshopView=document.getElementById('workshopFolderView'),projectView=document.getElementById('courseProjectView'),kicker=document.getElementById('courseKicker'),projectTitle=document.getElementById('courseProjectListTitle'),projectList=document.getElementById('courseProjectList');
+ document.querySelectorAll('[data-folder-link]').forEach(a=>{if(a.dataset.folderLink===folder)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(folder==='workshops'){
+  folderView.hidden=true;workshopView.hidden=false;projectTitle.hidden=true;projectList.hidden=true;kicker.textContent='WORKSHOPS';document.title='Workshops | Moataz Helmy Photography';
+ }else if(project==='l-academie-francaise'){
+  folderView.hidden=true;projectView.hidden=false;kicker.textContent='COURSES';document.title='L’Académie Française | Courses | Moataz Helmy Photography';
+  document.querySelectorAll('[data-project-link]').forEach(a=>{if(a.dataset.projectLink==='l-academie-francaise')a.setAttribute('aria-current','page')});
  }else{
   document.title='Courses | Moataz Helmy Photography';
  }
