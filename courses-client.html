@@ -30,15 +30,19 @@
 .course-client-shell .course-gallery-masonry>.course-gallery-column{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0}
 .course-client-shell .course-gallery-masonry .ph{display:block;width:100%;min-width:0;margin:0;padding:0;border:0;background:none;cursor:zoom-in}
 .course-client-shell .course-gallery-masonry .ph img{display:block;width:100%;height:auto}
-.course-content-folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px;margin:28px 0 0}
-.course-content-folder-card{min-height:190px;padding:22px;border:1px solid var(--line);background:#111;color:var(--fg);text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;transition:border-color .2s,background .2s}
+.course-content-folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:960px;margin:28px 0 0}
+.course-content-folder-card{min-height:210px;border:1px solid var(--line);background:#111;color:var(--fg);text-decoration:none;display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);overflow:hidden;transition:border-color .2s,background .2s}
 .course-content-folder-card:hover{border-color:#55514b;background:#141414}
-.course-content-folder-mark svg{display:block;width:30px;height:30px;color:var(--mut)}
-.course-content-folder-name{margin-top:24px;font:32px/1.05 "Bebas Neue",Impact,sans-serif}
-.course-content-folder-meta{margin-top:8px;color:var(--mut);font-size:13px}
+.course-content-folder-cover{display:block;min-width:0;min-height:210px;overflow:hidden;background:#111}
+.course-content-folder-cover img{display:block;width:100%;height:100%;min-height:210px;object-fit:cover;object-position:center}
+.course-content-folder-details{display:flex;flex-direction:column;align-items:flex-start;padding:20px;min-width:0}
+.course-content-folder-mark svg{display:block;width:25px;height:25px;color:var(--mut)}
+.course-content-folder-name{margin-top:17px;font:29px/1.05 "Bebas Neue",Impact,sans-serif}
+.course-content-folder-meta{margin-top:8px;color:var(--mut);font-size:13px;line-height:1.5}
 .course-content-folder-open{display:flex;justify-content:space-between;gap:16px;width:100%;margin-top:auto;padding-top:18px;color:var(--mut);font-size:13px}
 .course-content-folder-open span{color:var(--fg)}
-@media(max-width:700px){.course-content-folder-grid{grid-template-columns:1fr;margin-top:22px}.course-content-folder-card{min-height:160px;padding:18px}.course-content-folder-name{margin-top:18px;font-size:28px}}
+@media(max-width:900px){.course-content-folder-grid{grid-template-columns:1fr;max-width:620px}}
+@media(max-width:700px){.course-content-folder-grid{grid-template-columns:1fr;margin-top:22px}.course-content-folder-card{grid-template-columns:38% minmax(0,1fr);min-height:170px}.course-content-folder-cover,.course-content-folder-cover img{min-height:170px}.course-content-folder-details{padding:14px}.course-content-folder-name{margin-top:12px;font-size:25px}.course-content-folder-meta{font-size:12px}.course-content-folder-open{padding-top:12px;font-size:12px}}
 .course-folder-empty{max-width:620px;margin-top:22px;color:var(--mut);font-size:16px;line-height:1.65}
 .course-project-prompt{max-width:620px;margin-top:22px;color:var(--mut);font-size:15px;line-height:1.65}
 @media(max-width:900px){.course-client-shell .client-main .course-gallery-masonry{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
@@ -81,10 +85,13 @@
     <h1>Courses</h1>
     <div class="course-content-folder-grid">
      <a class="course-content-folder-card" href="courses-client.html?folder=courses&amp;project=l-academie-francaise">
-      <span class="course-content-folder-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-      <span class="course-content-folder-name">L’Académie Française</span>
-      <span class="course-content-folder-meta">Photography Discovery Activity · Ages 3–6</span>
-      <span class="course-content-folder-open">Open folder <span aria-hidden="true">→</span></span>
+      <span class="course-content-folder-cover"><img src="images/courses-workshops/courses/l-academie-francaise/DSC_7332_cover_1200.jpg" alt="Children discovering photography at L’Académie Française" loading="lazy" decoding="async"></span>
+      <span class="course-content-folder-details">
+       <span class="course-content-folder-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+       <span class="course-content-folder-name">L’Académie Française</span>
+       <span class="course-content-folder-meta">Photography Discovery Activity · Ages 3–6</span>
+       <span class="course-content-folder-open">Open album <span aria-hidden="true">→</span></span>
+      </span>
      </a>
     </div>
    </div>
