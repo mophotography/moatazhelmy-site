@@ -852,13 +852,16 @@ footer{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:30px;
-  height:30px;
-  border:1px solid transparent;
-  border-radius:50%;
+  width:auto;
+  height:auto;
+  min-height:30px;
+  padding:3px 0;
+  border:0;
+  border-radius:0;
   color:var(--mut);
   text-decoration:none;
-  transition:color .18s ease,border-color .18s ease,transform .18s ease;
+  white-space:nowrap;
+  transition:color .18s ease,transform .18s ease;
 }
 .footer-socials svg{display:block;width:17px;height:17px}
 .footer-socials a:hover{
