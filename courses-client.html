@@ -17,8 +17,9 @@
 .course-project-description{max-width:760px;margin:18px 0 28px;color:var(--mut);font-size:15px;line-height:1.8}
 .course-project-description p{margin:0 0 13px}
 .course-client-shell .course-folder-list{margin-bottom:30px}
-.course-client-shell .course-subnav-title{margin-top:24px}
-.course-client-shell .course-project-list a{font-size:14px}
+.course-client-shell .course-nested-project-list{margin:7px 0 13px 13px;padding-left:12px;border-left:1px solid rgba(255,255,255,.18)}
+.course-client-shell .course-nested-project-list a{display:block;font-size:13px;line-height:1.5;color:var(--mut)}
+.course-client-shell .course-nested-project-list a:hover,.course-client-shell .course-nested-project-list a[aria-current=page]{color:#fff}
 .course-client-shell .client-main .course-gallery-masonry{
  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
  gap:12px!important;align-items:start!important;margin:0!important;
@@ -47,11 +48,10 @@
    <div class="client-side-title">Folders</div>
    <div class="client-list course-folder-list">
     <a href="courses-client.html?folder=courses" data-folder-link="courses">Courses</a>
+    <div class="course-nested-project-list" id="courseProjectList">
+     <a href="courses-client.html?folder=courses&amp;project=l-academie-francaise" data-project-link="l-academie-francaise">L’Académie Française</a>
+    </div>
     <a href="courses-client.html?folder=workshops" data-folder-link="workshops">Workshops</a>
-   </div>
-   <div class="client-side-title course-subnav-title" id="courseProjectListTitle">Projects</div>
-   <div class="client-list course-project-list" id="courseProjectList">
-    <a href="courses-client.html?folder=courses&amp;project=l-academie-francaise" data-project-link="l-academie-francaise">L’Académie Française</a>
    </div>
   </aside>
   <section class="client-main">
@@ -100,10 +100,10 @@
  function openMenu(){toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close navigation menu');panel.classList.add('is-open');backdrop.classList.add('is-open');panel.setAttribute('aria-hidden','false');document.body.classList.add('mobile-menu-open')}
  toggle.addEventListener('click',()=>toggle.getAttribute('aria-expanded')==='true'?closeMenu():openMenu());backdrop.addEventListener('click',closeMenu);panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
  const params=new URLSearchParams(location.search),folder=params.get('folder')==='workshops'?'workshops':'courses',project=params.get('project');
- const folderView=document.getElementById('courseFolderView'),workshopView=document.getElementById('workshopFolderView'),projectView=document.getElementById('courseProjectView'),kicker=document.getElementById('courseKicker'),projectTitle=document.getElementById('courseProjectListTitle'),projectList=document.getElementById('courseProjectList');
+ const folderView=document.getElementById('courseFolderView'),workshopView=document.getElementById('workshopFolderView'),projectView=document.getElementById('courseProjectView'),kicker=document.getElementById('courseKicker'),projectList=document.getElementById('courseProjectList');
  document.querySelectorAll('[data-folder-link]').forEach(a=>{if(a.dataset.folderLink===folder)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(folder==='workshops'){
-  folderView.hidden=true;workshopView.hidden=false;projectTitle.hidden=true;projectList.hidden=true;kicker.textContent='WORKSHOPS';document.title='Workshops | Moataz Helmy Photography';
+  folderView.hidden=true;workshopView.hidden=false;projectList.hidden=true;kicker.textContent='WORKSHOPS';document.title='Workshops | Moataz Helmy Photography';
  }else if(project==='l-academie-francaise'){
   folderView.hidden=true;projectView.hidden=false;kicker.textContent='COURSES';document.title='L’Académie Française | Courses | Moataz Helmy Photography';
   document.querySelectorAll('[data-project-link]').forEach(a=>{if(a.dataset.projectLink==='l-academie-francaise')a.setAttribute('aria-current','page')});
