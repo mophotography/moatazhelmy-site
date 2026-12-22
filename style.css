@@ -2406,3 +2406,57 @@ body.granita-sur-mer-gallery .client-main .g > .ph img{
 @media (max-width:700px){
   .mobile-menu-panel a[href="about.html"]{margin-top:24px}
 }
+
+
+/* MOBILE FOOTER — stack links cleanly without affecting desktop */
+@media (max-width:700px){
+  body.inner footer{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:flex-start;
+    gap:14px;
+    padding:42px 18px 34px;
+    box-sizing:border-box;
+  }
+  body.inner footer .footer-copyright{
+    display:block;
+    width:100%;
+    margin:0;
+    white-space:normal;
+    line-height:1.4;
+  }
+  body.inner footer .footer-socials{
+    display:flex;
+    flex:0 1 auto;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:8px 18px;
+    width:100%;
+    min-width:0;
+  }
+  body.inner footer .footer-socials a{
+    display:inline-flex;
+    flex:0 0 auto;
+    width:auto;
+    height:auto;
+    min-height:28px;
+    padding:3px 0;
+    border:0;
+    border-radius:0;
+    font-size:13px;
+    line-height:1.4;
+    white-space:nowrap;
+  }
+  body.inner footer .privacy-policy-trigger,
+  body.inner footer .privacy-choices-trigger{
+    display:inline-block;
+    flex:0 0 auto;
+    margin:0;
+    padding:3px 0;
+    font-size:12px;
+    line-height:1.4;
+    white-space:nowrap;
+  }
+}
