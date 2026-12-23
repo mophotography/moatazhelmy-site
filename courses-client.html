@@ -80,6 +80,12 @@
      <svg class="course-folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
      <span>Workshops</span>
     </a>
+    <div class="course-nested-project-list" id="workshopProjectList">
+     <a class="course-folder-link course-nested-folder" href="courses-client.html?folder=workshops&amp;project=portrait-single-light" data-project-link="portrait-single-light">
+      <svg class="course-folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span>Portrait Using Single Light</span>
+     </a>
+    </div>
    </div>
   </aside>
   <section class="client-main">
@@ -97,7 +103,29 @@
    </div>
    <div id="workshopFolderView" hidden>
     <h1>Workshops</h1>
-    <p class="course-folder-empty">Workshop projects will appear here.</p>
+    <div class="client-grid course-album-grid">
+     <a class="client-card client-card-image course-album-card" href="courses-client.html?folder=workshops&amp;project=portrait-single-light">
+      <img src="images/courses-workshops/workshops/Portrait_Using_Single_Light_WEB_OPTIMIZED/DSC_5600.jpg" alt="Portrait made during a single-light photography session" loading="lazy" decoding="async">
+      <span class="client-overlay"></span>
+      <span class="client-no">01</span>
+      <span class="client-name">Portrait Using Single Light</span>
+     </a>
+    </div>
+   </div>
+   <div id="portraitProjectView" hidden>
+    <h1>Portrait Using Single Light</h1>
+    <div class="client-project-title">A photographic memory from the Covid lockdown</div>
+    <div class="course-project-description">
+     <p>Created during the Covid lockdown, this series remains a personal memory of an unusual and uncertain time, when the world around us had come to a pause. Photography offered a way to stay connected to creativity, to keep looking, and to find something expressive within the limits of those days.</p>
+     <p>Working with a single light became an exercise in simplicity and attention. By shaping the light and allowing shadow to do its part, the portraits explore how much atmosphere, character and emotion can emerge from one carefully considered source. It was a reminder that making a photograph is not always about having more equipment or more space, but about learning to see and use what is already there.</p>
+    </div>
+    <div class="course-gallery-masonry" id="portraitGallery">
+     <button class="ph" type="button" aria-label="Open portrait photograph"><img src="images/courses-workshops/workshops/Portrait_Using_Single_Light_WEB_OPTIMIZED/DSC_5600.jpg" alt="Portrait created using a single light source" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open portrait photograph"><img src="images/courses-workshops/workshops/Portrait_Using_Single_Light_WEB_OPTIMIZED/DSC_5601.jpg" alt="Portrait study using a single light source" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open portrait photograph"><img src="images/courses-workshops/workshops/Portrait_Using_Single_Light_WEB_OPTIMIZED/DSC_5605.jpg" alt="Portrait lighting study with controlled shadows" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open portrait photograph"><img src="images/courses-workshops/workshops/Portrait_Using_Single_Light_WEB_OPTIMIZED/DSC_8361.jpg" alt="Portrait made with a single light" loading="eager" decoding="async"></button>
+     <button class="ph" type="button" aria-label="Open portrait photograph"><img src="images/courses-workshops/workshops/Portrait_Using_Single_Light_WEB_OPTIMIZED/portrait-006.jpg" alt="A portrait study from the lockdown period" loading="eager" decoding="async"></button>
+    </div>
    </div>
    <div id="courseProjectView" hidden>
     <h1>L’Académie Française</h1>
@@ -143,18 +171,22 @@
  function openMenu(){toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close navigation menu');panel.classList.add('is-open');backdrop.classList.add('is-open');panel.setAttribute('aria-hidden','false');document.body.classList.add('mobile-menu-open')}
  toggle.addEventListener('click',()=>toggle.getAttribute('aria-expanded')==='true'?closeMenu():openMenu());backdrop.addEventListener('click',closeMenu);panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
  const params=new URLSearchParams(location.search),folder=params.get('folder')==='workshops'?'workshops':'courses',project=params.get('project');
- const folderView=document.getElementById('courseFolderView'),workshopView=document.getElementById('workshopFolderView'),projectView=document.getElementById('courseProjectView'),kicker=document.getElementById('courseKicker'),projectList=document.getElementById('courseProjectList');
+ const folderView=document.getElementById('courseFolderView'),workshopView=document.getElementById('workshopFolderView'),projectView=document.getElementById('courseProjectView'),portraitView=document.getElementById('portraitProjectView'),kicker=document.getElementById('courseKicker'),projectList=document.getElementById('courseProjectList'),workshopProjectList=document.getElementById('workshopProjectList');
  document.querySelectorAll('[data-folder-link]').forEach(a=>{if(a.dataset.folderLink===folder)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(folder==='workshops'){
-  folderView.hidden=true;workshopView.hidden=false;projectList.hidden=true;kicker.textContent='WORKSHOPS';document.title='Workshops | Moataz Helmy Photography';
+ if(folder==='workshops'&&project==='portrait-single-light'){
+  folderView.hidden=true;workshopView.hidden=true;portraitView.hidden=false;workshopProjectList.hidden=false;kicker.textContent='WORKSHOPS';document.title='Portrait Using Single Light | Workshops | Moataz Helmy Photography';
+  document.querySelectorAll('[data-project-link]').forEach(a=>{if(a.dataset.projectLink==='portrait-single-light')a.setAttribute('aria-current','page')});
+ }else if(folder==='workshops'){
+  folderView.hidden=true;workshopView.hidden=false;workshopProjectList.hidden=false;projectList.hidden=true;kicker.textContent='WORKSHOPS';document.title='Workshops | Moataz Helmy Photography';
  }else if(project==='l-academie-francaise'){
   folderView.hidden=true;projectView.hidden=false;kicker.textContent='COURSES';document.title='L’Académie Française | Courses | Moataz Helmy Photography';
   document.querySelectorAll('[data-project-link]').forEach(a=>{if(a.dataset.projectLink==='l-academie-francaise')a.setAttribute('aria-current','page')});
  }else{
   document.title='Courses | Moataz Helmy Photography';
  }
- const gallery=document.getElementById('courseGallery');
- if(!projectView.hidden&&gallery){
+ const gallery=portraitView.hidden?document.getElementById('courseGallery'):document.getElementById('portraitGallery');
+ const activeProjectView=portraitView.hidden?projectView:portraitView;
+ if(!activeProjectView.hidden&&gallery){
   const cards=Array.from(gallery.querySelectorAll(':scope > .ph')),images=cards.map(card=>card.querySelector('img'));let lastCount=0;
   async function arrangeGallery(){
    const count=matchMedia('(max-width:700px)').matches?1:(matchMedia('(max-width:900px)').matches?2:3);
